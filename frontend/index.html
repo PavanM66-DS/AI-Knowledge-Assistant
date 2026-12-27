@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Knowledge Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>AI Assistant</h2>
+            </div>
+
+            <button type="button" id="new-chat-btn" class="new-chat-btn">
+                + New Chat
+            </button>
+
+            <!-- Chat History -->
+            <div class="history-section">
+                <h3>Recent Conversations</h3>
+                <div id="conversation-list" class="conversation-list"></div>
+            </div>
+
+            <!-- Document Management -->
+            <div class="sidebar-documents">
+
+                <h3>My Documents</h3>
+
+                <div class="sidebar-upload">
+
+                    <input
+                        type="file"
+                        id="documentFile"
+                        accept=".pdf,.txt"
+                    >
+
+                    <button type="button" id="uploadDocumentBtn">
+                        Upload Document
+                    </button>
+
+                    <p id="uploadStatus" aria-live="polite"></p>
+
+                </div>
+
+                <div class="sidebar-document-heading">
+                    <span>Uploaded Files</span>
+
+                    <button
+                        type="button"
+                        id="refreshDocumentsBtn"
+                        title="Refresh documents"
+                    >
+                        ↻
+                    </button>
+                </div>
+
+                <ul id="documentList"></ul>
+
+            </div>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-footer">
+                    Powered by Ollama
+                </div>
+
+                <div class="user-profile">
+
+                    <div class="user-avatar">P</div>
+
+                    <div class="user-details">
+                        <strong>Pavan</strong>
+                        <p id="userEmail"></p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="logoutBtn"
+                        class="logout-btn"
+                        title="Logout"
+                    >
+                        Logout
+                    </button>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="header">
+
+                <h2>AI Knowledge Assistant</h2>
+
+                <span class="status">● Local AI</span>
+
+            </header>
+
+
+            <!-- Chat Messages and AI Responses -->
+            <section id="chat-messages" class="chat-messages">
+
+                <div class="welcome-message">
+
+                    <h1>How can I help you today?</h1>
+
+                    <p>
+                        Chat with your local AI or ask questions about your uploaded documents.
+                    </p>
+
+                </div>
+
+                <!-- RAG responses and sources will appear here -->
+                <div id="ragAnswer" aria-live="polite"></div>
+
+            </section>
+
+
+            <!-- RAG Question Area -->
+            <section class="rag-input-area">
+
+                <textarea
+                    id="ragQuestion"
+                    placeholder="Ask a question about your uploaded documents..."
+                    rows="2"
+                ></textarea>
+
+                <button type="button" id="askRagBtn">
+                    Ask Documents
+                </button>
+
+            </section>
+
+
+            <!-- Normal Chat Input -->
+            <footer class="input-area">
+
+                <form id="chat-form">
+
+                    <textarea
+                        id="user-input"
+                        placeholder="Message AI Knowledge Assistant..."
+                        rows="1"
+                        required
+                        aria-label="Type your message"
+                    ></textarea>
+
+                    <button type="submit" id="send-btn">
+                        Send
+                    </button>
+
+                </form>
+
+                <p class="disclaimer">
+                    AI can make mistakes. Verify important information.
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
